@@ -1,0 +1,365 @@
+{
+	"info": {
+		"_postman_id": "280ad697-cdc1-4d9c-ae24-14e45f25c6ba",
+		"name": "Raizes Backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "55887404",
+		"_collection_link": "https://matheus-atania-9949587.postman.co/workspace/Matheus's-Workspace~f23316a0-a6dd-4038-83d5-652a6c5ca792/collection/55887404-280ad697-cdc1-4d9c-ae24-14e45f25c6ba?action=share&source=collection_link&creator=55887404"
+	},
+	"item": [
+		{
+			"name": "01 - Cadastrar usuario",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "    {\n    \"nome\": \"Carlos Santos\",\n    \"email\": \"carlos.santos@email.com\",\n    \"senha\": \"senha4321\",\n    \"role\": \"CLIENTE\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/auth/cadastrar",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"auth",
+						"cadastrar"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "02 - Login",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"carlos.santos@email.com\",\n  \"senha\": \"senha4321\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "03 - Criar pedido",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjYXJsb3Muc2FudG9zQGVtYWlsLmNvbSIsInJvbGUiOiJDTElFTlRFIiwiaWF0IjoxNzgxODA2MTcxLCJleHAiOjE3ODE4OTI1NzF9._dXDxRLSd7Va2iydQK5kltLdBa9LfTKnhegrD7wpxm8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"canalPedido\": \"APP\",\n  \"unidadeId\": 1,\n  \"itens\": [{\"produtoId\": 1, \"quantidade\": 2}],\n  \"observacao\": \"Pedido via APP\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pedidos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pedidos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "05 - Listar pedidos canal APP",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjYXJsb3Muc2FudG9zQGVtYWlsLmNvbSIsInJvbGUiOiJDTElFTlRFIiwiaWF0IjoxNzgxODA2MTcxLCJleHAiOjE3ODE4OTI1NzF9._dXDxRLSd7Va2iydQK5kltLdBa9LfTKnhegrD7wpxm8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/pedidos?canalPedido=APP",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pedidos"
+					],
+					"query": [
+						{
+							"key": "canalPedido",
+							"value": "APP"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "06 – Atualizar status do pedido",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjYXJsb3Muc2FudG9zQGVtYWlsLmNvbSIsInJvbGUiOiJDTElFTlRFIiwiaWF0IjoxNzgxODA3NTQ3LCJleHAiOjE3ODE4OTM5NDd9.60pWjtkgcJxEvxP9qCIObPdUPs6PmenqMCqYEHYQ0s4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/pedidos/98/status?status=PRONTO",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pedidos",
+						"98",
+						"status"
+					],
+					"query": [
+						{
+							"key": "status",
+							"value": "PRONTO"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "04 - Criar pedido (TOTEM)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjYXJsb3Muc2FudG9zQGVtYWlsLmNvbSIsInJvbGUiOiJDTElFTlRFIiwiaWF0IjoxNzgxODE2NzE5LCJleHAiOjE3ODE5MDMxMTl9.2n0cl-UW3IP5MvzOcD6FnKKe0umt-jGDcSKkzUJwCuA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"canalPedido\": \"TOTEM\",\n  \"unidadeId\": 1,\n  \"itens\": [{\"produtoId\": 1, \"quantidade\": 1}],\n  \"observacao\": \"Pedido via TOTEM\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pedidos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pedidos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "07 - Criar pedido sem token",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"canalPedido\": \"APP\",\n  \"unidadeId\": 1,\n  \"itens\": [{\"produtoId\": 1, \"quantidade\": 2}],\n  \"observacao\": \"Sem token - deve dar erro 403\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pedidos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pedidos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "08 - Produto inexistente",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjYXJsb3Muc2FudG9zQGVtYWlsLmNvbSIsInJvbGUiOiJDTElFTlRFIiwiaWF0IjoxNzgxODE2NzE5LCJleHAiOjE3ODE5MDMxMTl9.2n0cl-UW3IP5MvzOcD6FnKKe0umt-jGDcSKkzUJwCuA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"canalPedido\": \"APP\",\n  \"unidadeId\": 1,\n  \"itens\": [{\"produtoId\": 999, \"quantidade\": 1}],\n  \"observacao\": \"Produto inexistente\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pedidos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pedidos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "09 - Estoque insuficiente",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjYXJsb3Muc2FudG9zQGVtYWlsLmNvbSIsInJvbGUiOiJDTElFTlRFIiwiaWF0IjoxNzgxODE2NzE5LCJleHAiOjE3ODE5MDMxMTl9.2n0cl-UW3IP5MvzOcD6FnKKe0umt-jGDcSKkzUJwCuA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"canalPedido\": \"APP\",\n  \"unidadeId\": 1,\n  \"itens\": [{\"produtoId\": 1, \"quantidade\": 1000}],\n  \"observacao\": \"Estoque insuficiente\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pedidos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pedidos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "10 - Canal inválido",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjYXJsb3Muc2FudG9zQGVtYWlsLmNvbSIsInJvbGUiOiJDTElFTlRFIiwiaWF0IjoxNzgxODE2NzE5LCJleHAiOjE3ODE5MDMxMTl9.2n0cl-UW3IP5MvzOcD6FnKKe0umt-jGDcSKkzUJwCuA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"canalPedido\": \"XYZ\",\n  \"unidadeId\": 1,\n  \"itens\": [{\"produtoId\": 1, \"quantidade\": 1}]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pedidos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pedidos"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
